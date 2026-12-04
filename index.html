@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <title>TURBO RUSH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- ===== MAIN MENU ===== -->
+  <section class="screen menu-screen" id="scr-menu">
+    <div class="menu-col">
+      <h1 class="logo"><span>TURBO</span><em>RUSH</em></h1>
+      <p class="tagline">Ultimate Racing Game</p>
+      <button class="btn primary big" data-go="modes">▶ PLAY</button>
+      <div class="menu-grid">
+        <button class="btn" data-go="garage">Garage &amp; Cars</button>
+        <button class="btn" data-go="tracks">Tracks</button>
+        <button class="btn" data-go="stats">Statistics</button>
+        <button class="btn" data-go="settings">Settings</button>
+        <button class="btn" data-go="help">How to Play</button>
+        <button class="btn" id="btn-full">Fullscreen</button>
+      </div>
+      <div class="sound-row">
+        <button class="chip" id="tg-music">♫ Music</button>
+        <button class="chip" id="tg-sfx">🔊 Sound</button>
+      </div>
+    </div>
+    <div class="wallet"><i class="coin"></i><b class="js-coins">0</b></div>
+    <div class="menu-car-name" id="menu-car-name"></div>
+  </section>
+
+  <!-- ===== GAME MODES ===== -->
+  <section class="screen panel-screen" id="scr-modes">
+    <header><button class="back" data-go="menu">‹ Back</button><h2>Choose Mode</h2><div class="wallet"><i class="coin"></i><b class="js-coins">0</b></div></header>
+    <div class="cards">
+      <button class="card mode" data-go="career"><strong>Career</strong><span>12 events. Finish in the top 3 to unlock the next one.</span></button>
+      <button class="card mode" data-mode="endless"><strong>Endless Racing</strong><span>Beat the clock. Reach checkpoints for extra time.</span></button>
+      <button class="card mode" data-mode="trial"><strong>Time Trial</strong><span>Clear road. Win medals and race your own ghost.</span></button>
+      <button class="card mode" data-mode="traffic"><strong>Traffic Challenge</strong><span>Two-way traffic. Near misses score big. Limited damage.</span></button>
+    </div>
+    <p class="note">Track: <b id="mode-track"></b> · Car: <b id="mode-car"></b> <button class="chip" data-go="tracks">Change track</button> <button class="chip" data-go="garage">Change car</button></p>
+  </section>
+
+  <!-- ===== CAREER ===== -->
+  <section class="screen panel-screen" id="scr-career">
+    <header><button class="back" data-go="modes">‹ Back</button><h2>Career</h2><div class="wallet"><i class="coin"></i><b class="js-coins">0</b></div></header>
+    <div class="cards levels" id="career-list"></div>
+  </section>
+
+  <!-- ===== TRACKS ===== -->
+  <section class="screen panel-screen" id="scr-tracks">
+    <header><button class="back" data-go="menu">‹ Back</button><h2>Select Track</h2><button class="chip" data-go="modes">Play ▶</button></header>
+    <div class="cards" id="track-list"></div>
+    <div class="row">
+      <label>Weather</label>
+      <div class="seg" id="seg-weather">
+        <button data-v="auto">Auto</button><button data-v="clear">Clear</button><button data-v="rain">Rain</button><button data-v="fog">Fog</button><button data-v="snow">Snow</button>
+      </div>
+    </div>
+    <p class="note">Weather applies to Endless, Time Trial and Traffic Challenge. Rain and snow reduce grip.</p>
+  </section>
+
+  <!-- ===== GARAGE ===== -->
+  <section class="screen garage-screen" id="scr-garage">
+    <header><button class="back" data-go="menu">‹ Back</button><h2>Garage</h2><div class="wallet"><i class="coin"></i><b class="js-coins">0</b></div></header>
+    <div class="car-nav">
+      <button class="arrow" id="car-prev" aria-label="Previous car">‹</button>
+      <button class="arrow" id="car-next" aria-label="Next car">›</button>
+    </div>
+    <div class="car-panel">
+      <h3 id="car-name"></h3>
+      <p id="car-desc"></p>
+      <div id="car-stats"></div>
+      <button class="btn primary" id="car-action"></button>
+    </div>
+  </section>
+
+  <!-- ===== SETTINGS ===== -->
+  <section class="screen panel-screen" id="scr-settings">
+    <header><button class="back" data-go="menu">‹ Back</button><h2>Settings</h2><span></span></header>
+    <div class="settings">
+      <div class="row"><label for="vol-music">Music volume</label><input type="range" id="vol-music" min="0" max="100"></div>
+      <div class="row"><label for="vol-sfx">Sound effects volume</label><input type="range" id="vol-sfx" min="0" max="100"></div>
+      <div class="row"><label>Music</label><button class="toggle" data-set="music"></button></div>
+      <div class="row"><label>Sound effects</label><button class="toggle" data-set="sfx"></button></div>
+      <div class="row"><label>Gyroscope steering (tilt)</label><button class="toggle" data-set="gyro"></button></div>
+      <div class="row"><label for="gyro-sens">Tilt sensitivity</label><input type="range" id="gyro-sens" min="40" max="200"></div>
+      <div class="row"><label>Auto accelerate</label><button class="toggle" data-set="auto"></button></div>
+      <div class="row"><label>Vibration</label><button class="toggle" data-set="vibrate"></button></div>
+      <div class="row"><label>Fullscreen when racing</label><button class="toggle" data-set="fullscreen"></button></div>
+      <div class="row"><label>Graphics</label>
+        <div class="seg" id="seg-quality"><button data-v="auto">Auto</button><button data-v="high">High</button><button data-v="medium">Medium</button><button data-v="low">Low</button></div>
+      </div>
+      <div class="row"><label>Erase all progress</label><button class="btn danger" id="btn-reset">Reset</button></div>
+    </div>
+  </section>
+
+  <!-- ===== STATISTICS ===== -->
+  <section class="screen panel-screen" id="scr-stats">
+    <header><button class="back" data-go="menu">‹ Back</button><h2>Player Statistics</h2><div class="wallet"><i class="coin"></i><b class="js-coins">0</b></div></header>
+    <div class="stat-grid" id="stat-grid"></div>
+  </section>
+
+  <!-- ===== HELP ===== -->
+  <section class="screen panel-screen" id="scr-help">
+    <header><button class="back" data-go="menu">‹ Back</button><h2>How to Play</h2><span></span></header>
+    <div class="help">
+      <p><b>Steer</b> with ◀ ▶ (or turn on tilt steering in Settings).</p>
+      <p><b>GAS</b> accelerates, <b>BRAKE</b> slows down. Brake before sharp bends.</p>
+      <p><b>NITRO</b> gives a speed boost. The meter refills slowly, faster with near misses and blue canisters.</p>
+      <p><b>Start boost:</b> press GAS just after the "1" appears, right before GO.</p>
+      <p>Collect gold coins to unlock cars. Avoid cones, barriers and oil spills.</p>
+      <p><b>Keyboard:</b> arrow keys to drive, Space for nitro, P to pause.</p>
+      <p>Hold your phone sideways for the best view.</p>
+    </div>
+  </section>
+
+  <!-- ===== RACE HUD ===== -->
+  <div id="hud" class="hidden">
+    <div class="hud-box tl"><div id="hud-main">1st</div><small id="hud-sub"></small></div>
+    <div class="hud-box tc"><div id="hud-time">0:00.0</div><small id="hud-time-sub"></small></div>
+    <div class="hud-box tr"><div><span id="hud-score">0</span> <small>PTS</small></div><small><i class="coin"></i> <span id="hud-coins">0</span></small></div>
+    <button id="btn-pause" aria-label="Pause">❚❚</button>
+    <div id="progress"><div id="progress-dots"></div></div>
+    <div id="speedo">
+      <div class="speed-line"><b id="hud-speed">0</b><span>km/h</span><em id="hud-gear">1</em></div>
+      <div class="meter nitro"><i id="nitro-fill"></i><span>NITRO</span></div>
+      <div class="meter health hidden" id="health"><i id="health-fill"></i><span>CAR HEALTH</span></div>
+    </div>
+    <div id="popup"></div>
+    <div id="countdown"></div>
+  </div>
+
+  <!-- ===== TOUCH CONTROLS ===== -->
+  <div id="controls" class="hidden">
+    <div class="pad left-pad">
+      <button class="ctl" data-key="left" aria-label="Steer left">◀</button>
+      <button class="ctl" data-key="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="pad right-pad">
+      <button class="ctl brake" data-key="brake">BRAKE</button>
+      <div class="stack">
+        <button class="ctl nitro-btn" data-key="nitro">NITRO</button>
+        <button class="ctl gas" data-key="gas">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAUSE ===== -->
+  <section class="screen modal" id="scr-pause">
+    <div class="box">
+      <h2>Paused</h2>
+      <button class="btn primary" id="btn-resume">Resume</button>
+      <button class="btn" id="btn-restart">Restart</button>
+      <div class="sound-row"><button class="chip" id="tg-music2">♫ Music</button><button class="chip" id="tg-sfx2">🔊 Sound</button><button class="chip" id="btn-calibrate">Calibrate tilt</button></div>
+      <button class="btn" id="btn-quit">Main Menu</button>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="screen modal" id="scr-results">
+    <div class="box wide">
+      <h2 id="res-title">Finished</h2>
+      <p id="res-sub"></p>
+      <div class="res-grid" id="res-grid"></div>
+      <div class="res-buttons">
+        <button class="btn" id="res-menu">Menu</button>
+        <button class="btn" id="res-retry">Retry</button>
+        <button class="btn primary hidden" id="res-next">Next Event</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
